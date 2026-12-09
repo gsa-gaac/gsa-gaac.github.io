@@ -38,7 +38,7 @@
     credentials: 'omit',
     referrerPolicy: 'no-referrer'
    });
-   if (!response.ok) return;
+   if (!response.ok && response.status !== 404) return;
    const { count } = await response.json();
    if (typeof count !== 'string' || !/^[0-9][0-9,\s]*$/.test(count)) return;
    counter.querySelector('strong').textContent = count;
